@@ -1,0 +1,123 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Global Climate Analytics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://storage.googleapis.com/climate-web-group6/style.css" />
+
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+
+<body>
+
+<div class="group-label">Group 5</div>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">GLOBAL CLIMATE ANALYTICS</h1>
+    <p class="hero-subtitle">A 70-Year Global Weather Trend Analysis Platform</p>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <svg class="scroll-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M19 12l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- Main Content Section -->
+<section class="main-content">
+  <div class="content-container">
+
+    <div class="city-search-container">
+      <div class="search-group">
+        <label for="city-input-1">City 1:</label>
+        <input id="city-input-1" type="text" placeholder="Search first city..." autocomplete="off" />
+        <div id="city-suggestions-1" class="suggest-box"></div>
+      </div>
+
+      <div class="search-group">
+        <label for="city-input-2">City 2:</label>
+        <input id="city-input-2" type="text" placeholder="Search second city..." autocomplete="off" />
+        <div id="city-suggestions-2" class="suggest-box"></div>
+      </div>
+    </div>
+
+    <div class="city-info-container">
+      <div class="city-card" id="city-card-1">
+        <h3>City 1</h3>
+        <p class="placeholder">Select a city to see station information</p>
+      </div>
+
+      <div class="city-card" id="city-card-2">
+        <h3>City 2</h3>
+        <p class="placeholder">Select a city to see station information</p>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="yearly">Yearly Trends</button>
+      <button class="tab-btn" data-tab="extreme">Extreme Events</button>
+    </nav>
+
+    <section class="tab-content" id="tab-yearly">
+      <!-- Empty State Placeholder -->
+      <div class="chart-placeholder" id="yearly-placeholder">
+        <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+        </svg>
+        <h4 class="placeholder-title">Start Exploring Climate Data</h4>
+        <p class="placeholder-subtitle">Select a city to display yearly trends and climate patterns</p>
+      </div>
+
+      <!-- Chart Content (initially hidden) -->
+      <div class="chart-content">
+        <h3>Yearly Max & Min Temperature</h3>
+        <div id="chart-yearly-temp" style="width:100%; height:400px;"></div>
+
+        <h3>Yearly Precipitation</h3>
+        <div id="chart-yearly-rain" style="width:100%; height:400px;"></div>
+
+        <h3>Yearly Snowfall</h3>
+        <div id="chart-yearly-snow" style="width:100%; height:400px;"></div>
+      </div>
+    </section>
+
+    <section class="tab-content hidden" id="tab-extreme">
+      <!-- Empty State Placeholder -->
+      <div class="chart-placeholder" id="extreme-placeholder">
+        <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        <h4 class="placeholder-title">Start Exploring Climate Data</h4>
+        <p class="placeholder-subtitle">Select a city to view extreme weather events and anomalies</p>
+      </div>
+
+      <!-- Chart Content (initially hidden) -->
+      <div class="chart-content">
+        <h3>Extreme Climate Events</h3>
+        <div id="chart-extreme" style="width:100%; height:400px;"></div>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- Chart functions first -->
+<script src="https://storage.googleapis.com/climate-web-group6/chart_yearly.js"></script>
+<script src="https://storage.googleapis.com/climate-web-group6/chart_extreme.js"></script>
+
+<!-- Main logic last -->
+<script src="https://storage.googleapis.com/climate-web-group6/main.js"></script>
+
+</body>
+</html>
